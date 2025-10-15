@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Skewers - Brochetas dulces y corn dogs al estilo asiático. Una aventura cultural gastronómica con ingredientes frescos y preparación artesanal.">
+    <meta name="keywords" content="brochetas, skewers, corn dogs, comida asiática, brochetas dulces, gastronomía callejera">
+    <title>Skewers 烤肉串 - Una Aventura Cultural</title>
+    <link rel="stylesheet" href="Estilos/styleSkewers.css">
+    <link rel="icon" href="./Imagenes/Logo_Skewers-copy (2).png" type="image/png">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <img id="logoHeader" src="./Imagenes/Logo_Skewers-copy (2).png" alt="Logo de Skewers">
+            <h1>烤肉串</h1>
+        </div>
+        <div id="cart-container" class="cart-container">
+            <img src="./Imagenes/shopping-cart.png" alt="Carrito de Compras" class="cart-icon" onclick="toggleCart()" tabindex="0" role="button" aria-label="Abrir carrito de compras">
+            <div id="cart-dropdown" class="cart-dropdown">
+                <h3>Carrito de Compras</h3>
+                <ul id="cart-items"></ul>
+                <button id="finalize-purchase" onclick="finalizePurchase()">Finalizar Compra</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="./index.html">Inicio</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Message Container -->
+        <div id="message-container" class="message-container"></div>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq">
+            <div class="faq-text">
+                <h1>Preguntas Frecuentes</h1>
+                <p><strong>¿Qué es Skewers?</strong><br><br>Skewers es un emprendimiento especializado en brochetas dulces y corn dogs al estilo asiático. Nuestra misión es ofrecer a nuestros clientes una experiencia gastronómica única y auténtica, combinando la tradición de la gastronomía callejera con ingredientes frescos y preparación artesanal.</p>
+                <p><strong>¿Qué tipos de productos ofrecen?</strong><br><br>Ofrecemos una variedad de brochetas dulces (con brownie, fresa, plátano y más) y corn dogs crujientes. Nuestras preparaciones están hechas con ingredientes frescos y de alta calidad, preparadas con amor y cuidado para garantizar una experiencia memorable.</p>
+                <p><strong>¿Puedo pedir comida para llevar?</strong><br><br>Sí, ofrecemos servicio de comida para llevar. Puedes pedir tus brochetas y corn dogs favoritos y recogerlos en nuestro local o solicitar entrega a domicilio. Contáctanos para más información sobre horarios y zonas de entrega.</p>
+            </div>
+        </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section logo-section">
+                <img src="./Imagenes/logo-eet1.jpg" alt="Logo de la Escuela" class="footer-logo-school">
+                <h3 style="color: white;">Escuela</h3>
+                <p style="color: #ccc;">7mo Computación</p>
+            </div>
+            <div class="footer-section contact-section">
+                <img src="./Imagenes/Logo_Skewers-copy.png" alt="Logo de Skewers" class="footer-logo-small">
+                <h3>Skewers</h3>
+                <p>📍 Olegario Víctor Andrade 1100</p>
+                <p>📱 <a href="tel:+5493435352607" style="color: white; text-decoration: none;">+54 9 3435 35-2607</a></p>
+                <ul class="social-media">
+                    <li><a href="https://www.instagram.com/skewerslbl/" target="_blank" rel="noopener noreferrer">Instagram: @skewerslbl</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact-section">
+                <img src="./Imagenes/jelly_jarden.png" alt="Logo de Jelly Garden" class="footer-logo-small">
+                <h3>Jelly Garden</h3>
+                <p>📍 Olegario Víctor Andrade 1100</p>
+                <p>📱 <a href="tel:+5493435356869" style="color: white; text-decoration: none;">+54 9 3435 35-6869</a></p>
+                <ul class="social-media">
+                    <li><a href="https://www.instagram.com/jellygarden.deco/" target="_blank" rel="noopener noreferrer">Instagram: @jellygarden.deco</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Skewers - Jelly Garden | Todos los derechos reservados</p>
+            <p class="developer-credit">Desarrollado por: Valentino Figueroa - 7mo Computación</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="Scripts/script.js"></script>
+</body>
+</html>

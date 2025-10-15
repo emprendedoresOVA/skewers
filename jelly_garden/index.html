@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelly Garden - Decoración Sustentable</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #716A9D; /* Naranja terracota */
+            --secondary: #C0BFD4; /* Beige cálido */
+            --accent: #84AABC ; /* Rojo oscuro */
+            --light: #BA84BC; /* Beige claro */
+            --dark: #FEF4E7; /* Marrón oscuro */
+            --text: #7D3577; /* Marrón para texto */
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background-color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        .navbar {
+            background-color: var(--light);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary) !important;
+        }
+        
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .hero {
+            background: radial-gradient(circle,rgba(87, 53, 125, 1) 0%, rgba(92, 147, 170, 1)), url('https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--dark);
+            padding: 150px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+            padding: 12px 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--secondary);
+            margin: 15px auto;
+        }
+        
+        .about-section {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .product-section {
+            padding: 100px 0;
+            background-color: var(--dark);
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 30px;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            height: 300px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-size: 5rem;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-price {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+        
+        .mission-vision {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .mission-card, .vision-card {
+            background: var(--dark);
+            padding: 30px;
+            border-radius: 10px;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .mission-card {
+            border-right: 5px solid var(--secondary);
+        }
+        
+        .vision-card {
+            border-left: 5px solid var(--accent);
+        }
+        
+        .contact-section {
+            padding: 100px 0;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        footer {
+            background-color: var(--text);
+            color: var(--dark);
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .logo-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .logo {
+            max-width: 200px;
+            height: auto;
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero {
+                padding: 100px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Jelly Garden</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nosotros">Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#productos">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#mision">Misión & Visión</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="logo-container">
+                <!-- Logo placeholder -->
+                <div class="logo" style="background-color: var(--secondary); width: 200px; height: 200px; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: var(--dark); font-size: 3rem;">
+                    <i class="fas fa-water"></i>
+                </div>
+            </div>
+            <h1 class="fade-in">Jelly Garden</h1>
+            <p class="fade-in">Decoraciones únicas, originales y sustentables inspiradas en la elegancia de las medusas.</p>
+            <a href="#productos" class="btn btn-primary fade-in">Ver Productos</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="about-section">
+        <div class="container">
+            <h2 class="section-title">Nuestra Historia</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <p>Nuestra empresa nació con la idea de crear productos decorativos únicos, originales y sustentables. El primer proyecto que desarrollamos fueron las medusas colgantes, una propuesta innovadora y divertida pensada para dar vida y color a stands, espacios de exhibición o ambientes creativos.</p>
+                    <p>De esta manera, buscamos no solo aportar belleza y originalidad, sino también transmitir un mensaje de responsabilidad ecológica y creatividad sostenible.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="productos" class="product-section">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-fish"></i>
+                        </div>
+                        <div class="product-info">
+                            <h4>Medusas Colgantes</h4>
+                            <p>Decoración única inspirada en la elegancia y movimiento de las medusas, perfecta para dar vida a cualquier espacio.</p>
+                            <div class="product-price">$13.000</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <div class="product-info">
+                            <h4>Medusas Luminosas</h4>
+                            <p>Variante con iluminación LED integrada para crear ambientes mágicos y acogedores.</p>
+                            <div class="product-price">$16.000</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="product-info">
+                            <h4>Kit de Creación</h4>
+                            <p>Kit DIY para crear tu propia medusa decorativa con materiales sustentables.</p>
+                            <div class="product-price">$9.500</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section id="mision" class="mission-vision">
+        <div class="container">
+            <h2 class="section-title">Misión & Visión</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="mission-card">
+                        <h3><i class="fas fa-bullseye me-2"></i>Misión</h3>
+                        <p>Nuestra misión es diseñar y ofrecer decoraciones colgantes inspiradas en la elegancia y movimiento de las medusas, creando ambientes únicos, artísticos y llenos de armonía. Buscamos brindar a nuestros clientes productos originales, hechos con creatividad y dedicación, que transformen cualquier espacio en un lugar especial.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="vision-card">
+                        <h3><i class="fas fa-eye me-2"></i>Visión</h3>
+                        <p>Nuestra visión es convertirnos en una marca reconocida en el ámbito de la decoración sustentable, destacándonos por la calidad, el diseño distintivo y el impacto estético de nuestras creaciones. Aspiramos a expandir nuestra propuesta, llevando la belleza de nuestras decoraciones colgantes a hogares, eventos y espacios comerciales en todo el país.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <div class="row">
+                <div class="col-md-8 mx-auto text-center">
+                    <p>Síguenos en nuestras redes sociales para conocer nuestras últimas creaciones y novedades.</p>
+                    <div class="social-links mt-4">
+                        <a href="https://instagram.com/jellygarden.deco" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <!-- Se pueden agregar más redes sociales aquí -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Jelly Garden. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').style.padding = '10px 0';
+                document.querySelector('.navbar').style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+            } else {
+                document.querySelector('.navbar').style.padding = '15px 0';
+                document.querySelector('.navbar').style.boxShadow = 'none';
+            }
+        });
+
+        // Animación de elementos al hacer scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animación
+        document.querySelectorAll('.product-card, .mission-card, .vision-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
